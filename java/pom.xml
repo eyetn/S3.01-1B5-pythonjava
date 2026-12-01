@@ -13,9 +13,46 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <javafx.version>21</javafx.version>
+        <flexganttfx.version>12.4.0</flexganttfx.version>
     </properties>
 
+    <!-- Force l'utilisation de JavaFX 21 pour les dépendances transitives de FlexGanttFX -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-base</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-graphics</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-controls</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
+        <!-- Composant principal FlexGanttFX  -->
+        <dependency>
+            <groupId>com.flexganttfx</groupId>
+            <artifactId>view</artifactId>
+            <version>${flexganttfx.version}</version>
+        </dependency>
+
+        <!-- Composants additionnels FlexGanttFX  -->
+        <dependency>
+            <groupId>com.flexganttfx</groupId>
+            <artifactId>extras</artifactId>
+            <version>${flexganttfx.version}</version>
+        </dependency>
+
+        
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
