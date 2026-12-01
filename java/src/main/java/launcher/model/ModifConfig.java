@@ -10,6 +10,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ModifConfig {
+    
+    // ? Chemin du fichier a modifier en fonction de l'évolution du code
     private static final String CONFIG_PATH = "python/ressources/config.txt";
     
     /**
@@ -20,7 +22,6 @@ public class ModifConfig {
      */
     public static  List<List<String>> lecture(){
         List<List<String>> records = new ArrayList<>();
-        // ? Chemin du fichier a modifier en fonction de l'évolution du code
         try (BufferedReader br = new BufferedReader(new FileReader(CONFIG_PATH))) {
             String line;
             while ((line = br.readLine()) != null) { // Récupere chaque ligne et utilise = comme séparateur
