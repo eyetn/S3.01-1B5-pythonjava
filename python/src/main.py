@@ -95,7 +95,7 @@ def main(config_path="python/ressources/config.txt"):
             nom = "Priorite"
 
         else:
-            continue
+            continue 
 
         s = {k: chemin(v, sortie=True) for k, v in s.items()}
 
@@ -111,9 +111,4 @@ def main(config_path="python/ressources/config.txt"):
         premier = False
 
 if __name__ == "__main__":
-        inputs = os.path.join(Racine, "python", "inputs")
-        for dossier in sorted(os.listdir(inputs)):
-            cfg = os.path.join(inputs, dossier, "config.txt")
-            if os.path.isfile(cfg):
-                print(dossier)
-                main(cfg)
+    main()
