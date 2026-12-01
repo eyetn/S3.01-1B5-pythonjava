@@ -144,6 +144,9 @@ public class MainController {
 
     @FXML 
     private void actionExecuter(){
+        if (!champsValides()) {
+            return;   // on bloque l'exécution
+        }
         String[] valeur = new String[6];
         valeur[0] = cheminProcessus.getText();
         valeur[1] = cheminRessources.getText();
@@ -152,6 +155,50 @@ public class MainController {
         valeur[4] = cheminDossierSortie.getText();
         valeur[5] = chpQuantum.getText();
         ModifConfig.modifConfig(valeur);
+    }
+
+    /** @return true si tout est rempli, sinon affiche un pop-up et renvoie false */
+    private boolean champsValides() {
+        List<String> manquants = new ArrayList<>();
+
+        if (cheminProcessus.getText().isBlank())
+            manquants.add("Fichier des processus");
+        if (cheminRessources.getText().isBlank())
+            manquants.add("Fichier des ressources");
+        if (cheminEnergie.getText().isBlank())
+            manquants.add("Fichier d'énergie");
+        if (cheminDossierSortie.getText().isBlank())
+            manquants.add("Dossier de sortie");
+
+        if (verifCheck().isEmpty())
+            manquants.add("Au moins un algorithme");
+
+        // Le quantum n'est obligatoire que si Round Robin est coché
+        if (ckbRR.isSelected()) {
+            String q = chpQuantum.getText().trim();
+            if (q.isEmpty()) {
+                manquants.add("Quantum (obligatoire pour Round Robin)");
+            } else {
+                try {
+                    if (Integer.parseInt(q) <= 0) {
+                        manquants.add("Quantum (doit être supérieur à 0)");
+                    }
+                } catch (NumberFormatException e) {
+                    manquants.add("Quantum (doit être un entier)");
+                }
+            }
+        }
+
+        if (!manquants.isEmpty()) {
+            Alert alerte = new Alert(AlertType.WARNING);
+            alerte.setTitle("Champs manquants");
+            alerte.setHeaderText("Impossible de lancer l'exécution");
+            alerte.setContentText("Veuillez renseigner :\n- " + String.join("\n- ", manquants));
+            alerte.initOwner(this.fenetrePrincipale);
+            alerte.showAndWait();
+            return false;
+        }
+        return true;
     }
 
     private String verifCheck(){
