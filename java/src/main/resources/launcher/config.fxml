@@ -52,17 +52,21 @@
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <Label text="fichier_processus" />
-                                    <Label text="fichier_ressources" GridPane.rowIndex="1" />
-                                    <Label text="energie" GridPane.rowIndex="2" />
+                                    <Label text="Processus (.csv)" />
+                                    <Label text="Ressources (.json)" GridPane.rowIndex="1" />
+                                    <Label text="Énergie (.csv)" GridPane.rowIndex="2" />
                                     <TextField fx:id="cheminProcessus" GridPane.columnIndex="1" />
                                     <TextField fx:id="cheminRessources" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                     <TextField fx:id="cheminEnergie" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Button mnemonicParsing="false" text="Parcourir..." GridPane.columnIndex="2" />
-                                    <Button mnemonicParsing="false" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                    <Button mnemonicParsing="false" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                    <Button fx:id="btnParcourirProcessus" mnemonicParsing="false" onAction="#actionParcourirProcessus" text="Parcourir..." GridPane.columnIndex="2" />
+                                    <Button fx:id="btnParcourirRessources" mnemonicParsing="false" onAction="#actionParcourirRessources" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                    <Button fx:id="btnParcourirEnergie" mnemonicParsing="false" onAction="#actionParcourirEnergie" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                    <Label text="Dossier sortie" GridPane.rowIndex="3" />
+                                    <TextField fx:id="cheminDossierSortie" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Button fx:id="btnParcourirDossierSortie" mnemonicParsing="false" onAction="#actionParcourirDossierSortie" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                  </children>
                               </GridPane>
                            </children>

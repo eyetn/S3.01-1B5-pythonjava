@@ -54,91 +54,82 @@ public class ModifConfig {
     
     public static void modifConfig(String[] valeurs) {
         List<List<String>> records = lecture();
-        int cpt = 0;
         for(int i = 0;i<records.size();i++){
             switch (records.get(i).get(0)) {
 
                 // Configuration de l'ordonnanceur
                 case "fichier_processus ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[0]);
+                    
                     break;
                 case "fichier_ressources ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[1]);
+                    
                     break;
                 case "energie ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[2]);
+                    
                     break;
                 case "algorithmes " :
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[3]);
+                    
                     break;
 
                 // Fichiers de sortie pour FIFO
                 case "fichier_global_FIFO ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_global_FIFO");
+                    
                     break; 
                 case "fichier_allocations_FIFO ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_allocations_FIFO");
+                    
                     break;
 
                 // Fichiers de sortie pour RR
                 case "fichier_global_RoundRobin ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_global_RoundRobin");
+                    
                     break;
                 case "fichier_allocations_RoundRobin ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_allocations_RoundRobin");
+                    
                     break;
 
                 // Fichiers de sortie pour EDF
                 case "fichier_global_EDF ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_global_EDF");
+                    
                     break;
                 case "fichier_allocations_EDF ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_allocations_EDF");
+                    
                     break; 
 
                 // Fichiers de sortie pour Priorite
                 case "fichier_global_Priorite ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_global_Priorite");
+                    
                     break;
                 case "fichier_allocations_Priorite ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_allocations_Priorite");
+                    
                     break;
 
                 // Fichier métriques commun
                 case "fichier_metriques ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[4]+"/fichier_metriques");
+                    
                     break;
 
                 // Paramètres
                 case "quantum ":
-                    records.get(i).set(1,valeurs[cpt]);
-                    cpt++;
+                    records.get(i).set(1,valeurs[5]);
+                    
                     break;
                 default:
                     break;
             }
         }
         reecriture(records);
-    }
-
-    public static void main(String[] args){
-        String[] valeurs = new String[14];
-        for(int i = 0; i<14;i++ ){
-            valeurs[i] = "test";
-        }
-        modifConfig(valeurs);
     }
 }   

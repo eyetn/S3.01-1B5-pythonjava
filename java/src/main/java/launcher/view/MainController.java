@@ -2,6 +2,8 @@ package launcher.view;
 
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import javafx.fxml.FXML;
@@ -9,7 +11,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
+import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -39,7 +43,21 @@ public class MainController {
     private Button btnParcourirEnergie;
 
     @FXML 
+    private TextField cheminDossierSortie;
+    @FXML 
+    private Button btnParcourirDossierSortie;
+
+    @FXML 
     private TextField chpQuantum;
+
+    @FXML 
+    private CheckBox ckbFIFO;
+    @FXML 
+    private CheckBox ckbRR;
+    @FXML 
+    private CheckBox ckbPriorite;
+    @FXML 
+    private CheckBox ckbEDF;
 
     @FXML 
     private Button btnEnvoi;    
@@ -48,6 +66,14 @@ public class MainController {
     private Window fenetre() {
         return this.fenetrePrincipale.getOwner();
     }
+
+    @FXML
+    private void initialize() {
+        cheminProcessus.setEditable(false);
+        cheminRessources.setEditable(false);
+        cheminEnergie.setEditable(false);
+    }
+
 
     private void choisirFichierEntree(TextField champ, String description, String extension) {
         FileChooser choix = new FileChooser();
@@ -61,6 +87,38 @@ public class MainController {
         if (fichier != null) {
             champ.setText(fichier.getAbsolutePath());
         }
+    }
+
+    private void choisirDossier(TextField champ) {
+        DirectoryChooser choix = new DirectoryChooser();
+        choix.setTitle("Choisir un dossier");
+
+        File actuel = new File(champ.getText());
+        if (actuel.isDirectory()) {
+            choix.setInitialDirectory(actuel);
+        }
+
+        File dossier = choix.showDialog(this.fenetrePrincipale);
+        if (dossier != null) {          // null si l'utilisateur annule
+            champ.setText(dossier.getAbsolutePath());
+        }
+    }
+
+    @FXML
+    private void actionParcourirProcessus() {
+        choisirFichierEntree(cheminProcessus, "Fichiers CSV", "*.csv");
+    }
+    @FXML
+    private void actionParcourirRessources() {
+        choisirFichierEntree(cheminRessources, "Fichiers JSON", "*.json");
+    }
+    @FXML
+    private void actionParcourirEnergie() {
+        choisirFichierEntree(cheminEnergie, "Fichiers CSV", "*.csv");
+    }
+    @FXML
+    private void actionParcourirDossierSortie() {
+        choisirDossier(cheminDossierSortie);
     }
 
     public void actionQuitter() {
@@ -82,5 +140,20 @@ public class MainController {
             System.out.println("later...");
         }
     }
+
+    @FXML 
+    private void actionExecuter(){
+        String[] valeur = new String[6];
+    }
+
+    private String verifCheck(){
+        List<String> ordo = new ArrayList<>();
+        if (ckbFIFO.isSelected()) ordo.add("FIFO");
+        if (ckbRR.isSelected()) ordo.add("RR");
+        if (ckbPriorite.isSelected()) ordo.add("Priorite");
+        if (ckbEDF.isSelected()) ordo.add("EDF");
+        return String.join(",", ordo);
+    }
+    
 
 }
