@@ -158,7 +158,14 @@ public class MainController {
         valeur[5] = chpQuantum.getText();
         ModifConfig.modifConfig(valeur);
         executerCommandePython();
+        Alert alerte = new Alert(AlertType.INFORMATION);
+        alerte.setTitle("Exécution terminer");
+        alerte.setHeaderText("Fin de l'exécution des algorithms d'ordonnancement");
+        alerte.initOwner(this.fenetrePrincipale);
+        alerte.showAndWait();
+        
     }
+
 
     /** @return true si tout est rempli, sinon affiche un pop-up et renvoie false */
     private boolean champsValides() {
