@@ -2,10 +2,12 @@ package launcher.view;
 
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -155,6 +157,7 @@ public class MainController {
         valeur[4] = cheminDossierSortie.getText();
         valeur[5] = chpQuantum.getText();
         ModifConfig.modifConfig(valeur);
+        executerCommandePython();
     }
 
     /** @return true si tout est rempli, sinon affiche un pop-up et renvoie false */
@@ -210,5 +213,32 @@ public class MainController {
         return String.join(",", ordo);
     }
     
+        public void executerCommandePython() {
+        // Lancer un script python dans un thread séparé pour ne PAS bloquer l’UI
+
+        // Création du thread
+        Thread lanceurPython = new Thread(() -> {
+            try {
+                // Construire la commande pour lancer python
+                List<String> commandePython = List.of("python", "python/src/main.py", "param1");
+
+                // Créer un ProcessBuilder pour pouvoir lancer le script python
+                ProcessBuilder pbPython = new ProcessBuilder(commandePython);
+
+                // Démarrer le processus
+                Process processPython = pbPython.start();
+
+                // Attendre la fin du processus
+                int exitCode = processPython.waitFor();
+
+
+            } catch (IOException | InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
+
+        // Démarrer le thread
+        lanceurPython.start();
+    }
 
 }
