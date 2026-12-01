@@ -1,27 +1,27 @@
 # Configuration de l'ordonnanceur
-fichier_processus = python/inputs/Test5/processus.csv
-fichier_ressources = python/inputs/Test5/ressources.json
-energie = python/inputs/Test5/energie.csv
-algorithmes = FIFO,RR,EDF,Priorite
+fichier_processus = /home/tom/Documents/Cours/BUT2/S3/SAE/SAEDEVAPP/S3.01-1B5-pythonjava/python/ressources/energie.csv
+fichier_ressources = 
+energie = 
+algorithmes = FIFO
 
 # Fichiers de sortie pour FIFO
-fichier_global_FIFO = python/outputs/Test5/resultats_fifo_global.csv
-fichier_allocations_FIFO = python/outputs/Test5/resultats_fifo_allocations.csv
+fichier_global_FIFO = /fichier_global_FIFO
+fichier_allocations_FIFO = /fichier_allocations_FIFO
 
 # Fichiers de sortie pour RR
-fichier_global_RoundRobin = python/outputs/Test5/resultats_roundrobin_global.csv
-fichier_allocations_RoundRobin = python/outputs/Test5/resultats_roundrobin_allocations.csv
+fichier_global_RoundRobin = /fichier_global_RoundRobin
+fichier_allocations_RoundRobin = /fichier_allocations_RoundRobin
 
 # Fichiers de sortie pour EDF
-fichier_global_EDF = python/outputs/Test5/resultats_EDF_global.csv
-fichier_allocations_EDF = python/outputs/Test5/resultats_EDF_allocations.csv
+fichier_global_EDF = /fichier_global_EDF
+fichier_allocations_EDF = /fichier_allocations_EDF
 
 # Fichiers de sortie pour Priorite
-fichier_global_Priorite = python/outputs/Test5/resultats_Priorite_global.csv
-fichier_allocations_Priorite = python/outputs/Test5/resultats_Priorite_allocations.csv
+fichier_global_Priorite = /fichier_global_Priorite
+fichier_allocations_Priorite = /fichier_allocations_Priorite
 
 # Fichier métriques commun
-fichier_metriques = python/outputs/Test5/metriques.csv
+fichier_metriques = /fichier_metriques
 
 # Paramètres
-quantum = 2
+quantum = 

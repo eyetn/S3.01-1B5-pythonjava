@@ -17,6 +17,7 @@ import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import launcher.model.ModifConfig;
 
 public class MainController {
     
@@ -144,6 +145,13 @@ public class MainController {
     @FXML 
     private void actionExecuter(){
         String[] valeur = new String[6];
+        valeur[0] = cheminProcessus.getText();
+        valeur[1] = cheminRessources.getText();
+        valeur[2] = cheminEnergie.getText();
+        valeur[3] = verifCheck();
+        valeur[4] = cheminDossierSortie.getText();
+        valeur[5] = chpQuantum.getText();
+        ModifConfig.modifConfig(valeur);
     }
 
     private String verifCheck(){

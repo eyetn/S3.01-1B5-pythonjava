@@ -81,10 +81,10 @@
                               </Label>
                               <HBox alignment="CENTER" fillHeight="false" prefWidth="200.0" spacing="10.0">
                                  <children>
-                                    <CheckBox mnemonicParsing="false" text="FIFO" />
-                                    <CheckBox mnemonicParsing="false" text="RoundRobin" />
-                                    <CheckBox mnemonicParsing="false" text="Priorité" />
-                                    <CheckBox mnemonicParsing="false" text="EDF" />
+                                    <CheckBox fx:id="ckbFIFO" mnemonicParsing="false" text="FIFO" />
+                                    <CheckBox fx:id="ckbRR" mnemonicParsing="false" text="RoundRobin" />
+                                    <CheckBox fx:id="ckbPriorite" mnemonicParsing="false" text="Priorité" />
+                                    <CheckBox fx:id="ckbEDF" mnemonicParsing="false" text="EDF" />
                                     <HBox alignment="CENTER" fillHeight="false">
                                        <children>
                                           <Label text="Quantum :" />
@@ -98,7 +98,7 @@
                         <Separator prefWidth="200.0" />
                         <FlowPane alignment="CENTER_RIGHT" columnHalignment="CENTER">
                            <children>
-                              <Button fx:id="btnEnvoi" mnemonicParsing="false" text="Exécuter" />
+                              <Button fx:id="btnEnvoi" mnemonicParsing="false" onAction="#actionExecuter" text="Exécuter" />
                            </children>
                         </FlowPane>
                      </children>
