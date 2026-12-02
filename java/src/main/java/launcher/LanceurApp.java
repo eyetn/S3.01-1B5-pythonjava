@@ -48,7 +48,7 @@ public class LanceurApp extends Application{
 		System.out.println("Fin de l'application");
 	}
 
-    public static void main2(String[] args) {
+    public static void main(String[] args) {
         launch(args);
     }
 }

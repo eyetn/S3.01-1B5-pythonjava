@@ -2,7 +2,7 @@
 fichier_processus = /home/tom/Documents/Cours/BUT2/S3/SAE/SAEDEVAPP/S3.01-1B5-pythonjava/python/inputs/Test1/processus.csv
 fichier_ressources = /home/tom/Documents/Cours/BUT2/S3/SAE/SAEDEVAPP/S3.01-1B5-pythonjava/python/inputs/Test1/ressources.json
 energie = /home/tom/Documents/Cours/BUT2/S3/SAE/SAEDEVAPP/S3.01-1B5-pythonjava/python/inputs/Test1/energie.csv
-algorithmes = FIFO,RR,Priorite,EDF
+algorithmes = FIFO
 
 # Fichiers de sortie pour FIFO
 fichier_global_FIFO = /home/tom/Téléchargements/fichier_global_FIFO
@@ -24,4 +24,4 @@ fichier_allocations_Priorite = /home/tom/Téléchargements/fichier_allocations_P
 fichier_metriques = /home/tom/Téléchargements/fichier_metriques
 
 # Paramètres
-quantum = 2
+quantum = 
