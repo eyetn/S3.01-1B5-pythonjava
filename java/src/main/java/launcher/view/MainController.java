@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -75,6 +74,7 @@ public class MainController {
         cheminProcessus.setEditable(false);
         cheminRessources.setEditable(false);
         cheminEnergie.setEditable(false);
+        cheminDossierSortie.setEditable(false);
     }
 
 
@@ -92,16 +92,21 @@ public class MainController {
         }
     }
 
+    /**
+     * @author TOM POTTIN
+     * Fonction qui permet a l'utilisateur de choisir un dossier avec un DirectoryChooser
+     * @param champ
+     */
     private void choisirDossier(TextField champ) {
         DirectoryChooser choix = new DirectoryChooser();
         choix.setTitle("Choisir un dossier");
 
-        File actuel = new File(champ.getText());
+        File actuel = new File(champ.getText()); // Si on avais déjà selectionner un dossier le DirectoryChooser s'ouvre sur l'ancien dossier
         if (actuel.isDirectory()) {
             choix.setInitialDirectory(actuel);
         }
 
-        File dossier = choix.showDialog(this.fenetrePrincipale);
+        File dossier = choix.showDialog(this.fenetrePrincipale); // Affiche le directory chooser
         if (dossier != null) {          // null si l'utilisateur annule
             champ.setText(dossier.getAbsolutePath());
         }

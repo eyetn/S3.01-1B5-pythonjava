@@ -9,6 +9,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * @author TOM POTTIN
+ * ModifConfig 
+ * Class qui permet la modification de la configuration stocker dans le fichier config.txt
+ */
 public class ModifConfig {
     
     // ? Chemin du fichier a modifier en fonction de l'évolution du code
@@ -20,7 +25,7 @@ public class ModifConfig {
      * 
      * @return records : List<List<String>> contient les différentes lignes du fichier de config
      */
-    public static  List<List<String>> lecture(){
+    private static  List<List<String>> lecture(){
         List<List<String>> records = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(CONFIG_PATH))) {
             String line;
@@ -38,7 +43,7 @@ public class ModifConfig {
      * Réecrit le fichier config avec les valeurs rentrer par l'utilisateur
      * @param records : List<List<String>> contient les différentes lignes du fichier de config
      */
-    public static void reecriture(List<List<String>> records){
+    private static void reecriture(List<List<String>> records){
         List<String> lignes = new ArrayList<>();
         for (List<String> ligne : records) {
             lignes.add(String.join("= ", ligne));
@@ -51,7 +56,12 @@ public class ModifConfig {
     }
 
 
-    
+    /**
+     * Modifie le fichier config.txt avec les nouvelles valeurs 
+     * Récupère le fichiers config en entier sous la forme de List<List<String>>
+     * et modifie les valeurs [1] où [0] = valeur rechercher
+     * @param valeurs : String[] qui contient les nouvelles valeurs
+     */
     public static void modifConfig(String[] valeurs) {
         List<List<String>> records = lecture();
         for(int i = 0;i<records.size();i++){
