@@ -113,18 +113,34 @@ public class MainController {
     }
 
     @FXML
+    /**
+     * @author TOM POTTIN
+     * Fonction d'action pour le choix du csv pour les processus
+     */
     private void actionParcourirProcessus() {
         choisirFichierEntree(cheminProcessus, "Fichiers CSV", "*.csv");
     }
     @FXML
+    /**
+     * @author TOM POTTIN
+     * Fonction d'action pour le choix du json pour les ressources
+     */
     private void actionParcourirRessources() {
         choisirFichierEntree(cheminRessources, "Fichiers JSON", "*.json");
     }
     @FXML
+    /**
+     * @author TOM POTTIN
+     * Fonction d'action pour le choix du csv pour l'énergie
+     */
     private void actionParcourirEnergie() {
         choisirFichierEntree(cheminEnergie, "Fichiers CSV", "*.csv");
     }
     @FXML
+    /**
+     * @author TOM POTTIN
+     * Fonction d'action pour le choix du dossier de sortie
+     */
     private void actionParcourirDossierSortie() {
         choisirDossier(cheminDossierSortie);
     }
@@ -149,7 +165,13 @@ public class MainController {
         }
     }
 
-    @FXML 
+    @FXML
+    /**
+     * @author TOM POTTIN
+     * Fonction d'action qui récupère les infos des champs, appel la fonction modifConfig qui écrit
+     * les infos de l'utilisateur dans le fichier config.txt
+     * Puis execute le main python qui lance execute les algos 
+     */
     private void actionExecuter(){
         if (!champsValides()) {
             return;   // on bloque l'exécution
@@ -172,7 +194,12 @@ public class MainController {
     }
 
 
-    /** @return true si tout est rempli, sinon affiche un pop-up et renvoie false */
+    /**
+     * @author TOM POTTIN
+     * Vérifie que les différents champs indispensable soit bien remplis
+     * @return true si tout est rempli, sinon affiche un pop-up et renvoie false 
+     * 
+     */
     private boolean champsValides() {
         List<String> manquants = new ArrayList<>();
 
@@ -216,6 +243,11 @@ public class MainController {
         return true;
     }
 
+    /**
+     * @author TOM POTTIN
+     * Fonction qui vérifie les checkboxs pour savoir quel algo sera executer
+     * @return String au format algo,algo...
+     */
     private String verifCheck(){
         List<String> ordo = new ArrayList<>();
         if (ckbFIFO.isSelected()) ordo.add("FIFO");
@@ -224,33 +256,37 @@ public class MainController {
         if (ckbEDF.isSelected()) ordo.add("EDF");
         return String.join(",", ordo);
     }
-    
-        public void executerCommandePython() {
-        // Lancer un script python dans un thread séparé pour ne PAS bloquer l’UI
 
-        // Création du thread
-        Thread lanceurPython = new Thread(() -> {
-            try {
-                // Construire la commande pour lancer python
-                List<String> commandePython = List.of("python", "python/src/main.py", "param1");
+    /**
+     * @author TOM POTTIN & ANDRÉ PENINOU
+     * Fonction qui execute le main python pour le lancement des ordonnanceurs
+     */
+    private  void executerCommandePython() {
+    // Lancer un script python dans un thread séparé pour ne PAS bloquer l’UI
 
-                // Créer un ProcessBuilder pour pouvoir lancer le script python
-                ProcessBuilder pbPython = new ProcessBuilder(commandePython);
+    // Création du thread
+    Thread lanceurPython = new Thread(() -> {
+        try {
+            // Construire la commande pour lancer python
+            List<String> commandePython = List.of("python", "python/src/main.py", "param1");
 
-                // Démarrer le processus
-                Process processPython = pbPython.start();
+            // Créer un ProcessBuilder pour pouvoir lancer le script python
+            ProcessBuilder pbPython = new ProcessBuilder(commandePython);
 
-                // Attendre la fin du processus
-                int exitCode = processPython.waitFor();
+            // Démarrer le processus
+            Process processPython = pbPython.start();
+
+            // Attendre la fin du processus
+            processPython.waitFor();
 
 
-            } catch (IOException | InterruptedException e) {
-                e.printStackTrace();
-            }
-        });
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+    });
 
-        // Démarrer le thread
-        lanceurPython.start();
+    // Démarrer le thread
+    lanceurPython.start();
     }
 
 }
