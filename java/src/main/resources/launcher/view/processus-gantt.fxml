@@ -21,7 +21,7 @@
             <Label text="Algorithme :" />
             <ChoiceBox fx:id="choixAlgorithme" onAction="#actionChoisirAlgorithme" prefWidth="150.0" />
             <Label text="Temps simulé (t)" />
-            <Button mnemonicParsing="false" onAction="#actionActualiser" text="Actualiser" />
+            <Button mnemonicParsing="false" onAction="#actionActualiser" text="Afficher Résultats" />
          </children>
       </HBox>
       <HBox alignment="CENTER_LEFT" spacing="10.0">
