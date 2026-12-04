@@ -8,6 +8,7 @@
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.FlowPane?>
@@ -17,17 +18,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefWidth="711.0" stylesheets="@../style.css"
-   xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
-   fx:controller="launcher.controller.MainController">
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefWidth="711.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="launcher.controller.MainController">
    <top>
-      <TabPane prefHeight="402.0" prefWidth="711.0" tabClosingPolicy="UNAVAILABLE"
-         BorderPane.alignment="CENTER">
+      <TabPane prefHeight="402.0" prefWidth="711.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
             <Tab text="Config">
                <content>
-                  <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308"
-                     spacing="10.0">
+                  <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" spacing="10.0">
                      <children>
                         <Label text="Ordonnanceur de processus - Lanceur Java">
                            <font>
@@ -44,48 +41,29 @@
                               </Label>
                               <GridPane alignment="CENTER_RIGHT" hgap="10.0" vgap="15.0">
                                  <columnConstraints>
-                                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="287.0"
-                                       minWidth="10.0" prefWidth="129.0" />
-                                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="520.0"
-                                       minWidth="10.0" prefWidth="439.0" />
-                                    <ColumnConstraints hgrow="ALWAYS" maxWidth="520.0"
-                                       minWidth="90.0" prefWidth="103.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="287.0" minWidth="10.0" prefWidth="129.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="520.0" minWidth="10.0" prefWidth="439.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" maxWidth="520.0" minWidth="90.0" prefWidth="103.0" />
                                  </columnConstraints>
                                  <rowConstraints>
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0"
-                                       vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0"
-                                       vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0"
-                                       vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0"
-                                       vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                  </rowConstraints>
                                  <children>
                                     <Label text="Processus (.csv)" />
                                     <Label text="Ressources (.json)" GridPane.rowIndex="1" />
                                     <Label text="Énergie (.csv)" GridPane.rowIndex="2" />
                                     <TextField fx:id="cheminProcessus" GridPane.columnIndex="1" />
-                                    <TextField fx:id="cheminRessources" GridPane.columnIndex="1"
-                                       GridPane.rowIndex="1" />
-                                    <TextField fx:id="cheminEnergie" GridPane.columnIndex="1"
-                                       GridPane.rowIndex="2" />
-                                    <Button fx:id="btnParcourirProcessus" mnemonicParsing="false"
-                                       onAction="#actionParcourirProcessus" text="Parcourir..."
-                                       GridPane.columnIndex="2" />
-                                    <Button fx:id="btnParcourirRessources" mnemonicParsing="false"
-                                       onAction="#actionParcourirRessources" text="Parcourir..."
-                                       GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                    <Button fx:id="btnParcourirEnergie" mnemonicParsing="false"
-                                       onAction="#actionParcourirEnergie" text="Parcourir..."
-                                       GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                    <TextField fx:id="cheminRessources" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="cheminEnergie" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Button fx:id="btnParcourirProcessus" mnemonicParsing="false" onAction="#actionParcourirProcessus" text="Parcourir..." GridPane.columnIndex="2" />
+                                    <Button fx:id="btnParcourirRessources" mnemonicParsing="false" onAction="#actionParcourirRessources" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                    <Button fx:id="btnParcourirEnergie" mnemonicParsing="false" onAction="#actionParcourirEnergie" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                     <Label text="Dossier sortie" GridPane.rowIndex="3" />
-                                    <TextField fx:id="cheminDossierSortie" GridPane.columnIndex="1"
-                                       GridPane.rowIndex="3" />
-                                    <Button fx:id="btnParcourirDossierSortie"
-                                       mnemonicParsing="false"
-                                       onAction="#actionParcourirDossierSortie" text="Parcourir..."
-                                       GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                    <TextField fx:id="cheminDossierSortie" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Button fx:id="btnParcourirDossierSortie" mnemonicParsing="false" onAction="#actionParcourirDossierSortie" text="Parcourir..." GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                  </children>
                               </GridPane>
                            </children>
@@ -98,14 +76,11 @@
                                     <Font name="System Bold" size="13.0" />
                                  </font>
                               </Label>
-                              <HBox alignment="CENTER" fillHeight="false" prefWidth="200.0"
-                                 spacing="10.0">
+                              <HBox alignment="CENTER" fillHeight="false" prefWidth="200.0" spacing="10.0">
                                  <children>
                                     <CheckBox fx:id="ckbFIFO" mnemonicParsing="false" text="FIFO" />
-                                    <CheckBox fx:id="ckbRR" mnemonicParsing="false"
-                                       text="RoundRobin" />
-                                    <CheckBox fx:id="ckbPriorite" mnemonicParsing="false"
-                                       text="Priorité" />
+                                    <CheckBox fx:id="ckbRR" mnemonicParsing="false" text="RoundRobin" />
+                                    <CheckBox fx:id="ckbPriorite" mnemonicParsing="false" text="Priorité" />
                                     <CheckBox fx:id="ckbEDF" mnemonicParsing="false" text="EDF" />
                                     <HBox alignment="CENTER" fillHeight="false">
                                        <children>
@@ -118,11 +93,9 @@
                            </children>
                         </VBox>
                         <Separator prefWidth="200.0" />
-                        <FlowPane alignment="CENTER_RIGHT" columnHalignment="CENTER"
-                           prefHeight="58.0" prefWidth="691.0">
+                        <FlowPane alignment="CENTER_RIGHT" columnHalignment="CENTER" prefHeight="58.0" prefWidth="691.0">
                            <children>
-                              <Button fx:id="btnEnvoi" mnemonicParsing="false"
-                                 onAction="#actionExecuter" text="Exécuter" />
+                              <Button fx:id="btnEnvoi" mnemonicParsing="false" onAction="#actionExecuter" text="Exécuter" />
                            </children>
                         </FlowPane>
                      </children>
@@ -144,6 +117,11 @@
             <Tab text="Vue processus">
                <content>
                   <fx:include source="processus-gantt.fxml" />
+               </content>
+            </Tab>
+            <Tab text="Métriques générales">
+              <content>
+                  <fx:include source="metriques-generales.fxml" />
                </content>
             </Tab>
          </tabs>
