@@ -26,7 +26,6 @@
       </HBox>
       <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
-            <Label text="Processus à afficher :" />
             <Button fx:id="btnSelectionnerTous" mnemonicParsing="false" onAction="#actionSelectionnerTous" text="Tout" />
             <Button fx:id="btnDeselectionnerTous" mnemonicParsing="false" onAction="#actionDeselectionnerTous" text="Aucun" />
          </children>
@@ -60,6 +59,7 @@
             </HBox>
          </children>
       </HBox>
+      <Label text="Cochez ou décochez les processus à afficher :" />
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="65.0">
          <content>
             <FlowPane fx:id="choixProcessus" hgap="12.0" vgap="6.0" />
