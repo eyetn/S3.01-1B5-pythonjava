@@ -22,7 +22,7 @@ public class LanceurApp extends Application{
         
         try {
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(LanceurApp.class.getResource("config.fxml"));
+            loader.setLocation(LanceurApp.class.getResource("view/config.fxml"));
             BorderPane borderPane = loader.load(); // peut lever IOException
 
             MainController ctrl = loader.getController();

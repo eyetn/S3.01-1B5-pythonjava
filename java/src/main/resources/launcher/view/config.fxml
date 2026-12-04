@@ -21,7 +21,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefWidth="711.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="launcher.view.MainController">
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefWidth="711.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="launcher.controller.MainController">
    <top>
       <TabPane prefHeight="371.0" prefWidth="711.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>

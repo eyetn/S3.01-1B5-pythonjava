@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<VBox spacing="8.0" xmlns="http://javafx.com/javafx/21.0.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="launcher.view.ProcessusGanttController">
+<VBox spacing="8.0" xmlns="http://javafx.com/javafx/21.0.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="launcher.controller.ProcessusGanttController">
    <padding>
       <Insets top="10.0" right="10.0" bottom="10.0" left="10.0" />
    </padding>
