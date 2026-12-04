@@ -138,7 +138,7 @@
           </Tab>
             <Tab text="Vue processus">
                <content>
-                  <fx:include source="view/processus-gantt.fxml" />
+                  <fx:include source="processus-gantt.fxml" />
                </content>
             </Tab>
         </tabs>
