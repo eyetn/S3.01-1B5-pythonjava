@@ -7,7 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-import launcher.view.MainController;
+import launcher.controller.MainController;
 
 public class LanceurApp extends Application{
 

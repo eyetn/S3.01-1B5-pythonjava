@@ -1,5 +1,4 @@
-package launcher.view;
-
+package launcher.controller;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,50 +20,55 @@ import javafx.stage.Window;
 import launcher.model.ModifConfig;
 
 public class MainController {
-    
+
     @FXML
     private Stage fenetrePrincipale;
 
     public void setFenetrePrincipale(Stage stage) {
         this.fenetrePrincipale = stage;
         // l'instruction consume permet d'empêcher de propager l'élément
-        this.fenetrePrincipale.setOnCloseRequest(e -> {e.consume();actionQuitter();});
+        this.fenetrePrincipale.setOnCloseRequest(e -> {
+            e.consume();
+            actionQuitter();
+        });
     }
 
-    @FXML 
+    @FXML
     private TextField cheminProcessus;
-    @FXML 
+    @FXML
     private Button btnParcourirProcessus;
-    @FXML 
+    @FXML
     private TextField cheminRessources;
-    @FXML 
+    @FXML
     private Button btnParcourirRessources;
-    @FXML 
+    @FXML
     private TextField cheminEnergie;
-    @FXML 
+    @FXML
     private Button btnParcourirEnergie;
 
-    @FXML 
+    @FXML
     private TextField cheminDossierSortie;
-    @FXML 
+    @FXML
     private Button btnParcourirDossierSortie;
 
-    @FXML 
+    @FXML
     private TextField chpQuantum;
 
-    @FXML 
+    @FXML
     private CheckBox ckbFIFO;
-    @FXML 
+    @FXML
     private CheckBox ckbRR;
-    @FXML 
+    @FXML
     private CheckBox ckbPriorite;
-    @FXML 
+    @FXML
     private CheckBox ckbEDF;
 
-    @FXML 
-    private Button btnEnvoi;    
+    @FXML
+    private Button btnEnvoi;
 
-     /** @return la fenetre qui contient cet ecran (pour les boites de dialogue) */
+    /**
+     * @return la fenetre qui contient cet ecran (pour les boites de dialogue)
+     */
     private Window fenetre() {
         return this.fenetrePrincipale.getOwner();
     }
@@ -76,7 +80,6 @@ public class MainController {
         cheminEnergie.setEditable(false);
         cheminDossierSortie.setEditable(false);
     }
-
 
     private void choisirFichierEntree(TextField champ, String description, String extension) {
         FileChooser choix = new FileChooser();
@@ -93,8 +96,8 @@ public class MainController {
     }
 
     /**
-     * @author TOM POTTIN
-     * Fonction qui permet a l'utilisateur de choisir un dossier avec un DirectoryChooser
+     * @author TOM POTTIN Fonction qui permet a l'utilisateur de choisir un
+     * dossier avec un DirectoryChooser
      * @param champ
      */
     private void choisirDossier(TextField champ) {
@@ -116,19 +119,25 @@ public class MainController {
     private void actionParcourirProcessus() {
         choisirFichierEntree(cheminProcessus, "Fichiers CSV", "*.csv");
     }
+
     @FXML
     private void actionParcourirRessources() {
         choisirFichierEntree(cheminRessources, "Fichiers JSON", "*.json");
     }
+
     @FXML
     private void actionParcourirEnergie() {
         choisirFichierEntree(cheminEnergie, "Fichiers CSV", "*.csv");
     }
+
     @FXML
     private void actionParcourirDossierSortie() {
         choisirDossier(cheminDossierSortie);
     }
 
+    /**
+     * @author ETIENNE MASSONNET Popup de confirmation avant de quitter l'app
+     */
     public void actionQuitter() {
         Alert confirm = new Alert(AlertType.CONFIRMATION);
         confirm.setTitle("Fermeture de l'appli");
@@ -139,18 +148,18 @@ public class MainController {
 
         confirm.getButtonTypes().setAll(btnPT, ButtonType.NO, ButtonType.YES);
         Optional<ButtonType> reponse = confirm.showAndWait();
-       
-        if (reponse.orElse(null) == ButtonType.YES){
+
+        if (reponse.orElse(null) == ButtonType.YES) {
             this.fenetrePrincipale.close();
-        } else if (reponse.orElse(null) == ButtonType.NO){
+        } else if (reponse.orElse(null) == ButtonType.NO) {
             System.out.println("no no no");
-        } else if (reponse.orElse(null) == btnPT){
+        } else if (reponse.orElse(null) == btnPT) {
             System.out.println("later...");
         }
     }
 
-    @FXML 
-    private void actionExecuter(){
+    @FXML
+    private void actionExecuter() {
         if (!champsValides()) {
             return;   // on bloque l'exécution
         }
@@ -168,25 +177,31 @@ public class MainController {
         alerte.setHeaderText("Fin de l'exécution des algorithms d'ordonnancement");
         alerte.initOwner(this.fenetrePrincipale);
         alerte.showAndWait();
-        
+
     }
 
-
-    /** @return true si tout est rempli, sinon affiche un pop-up et renvoie false */
+    /**
+     * @return true si tout est rempli, sinon affiche un pop-up et renvoie false
+     */
     private boolean champsValides() {
         List<String> manquants = new ArrayList<>();
 
-        if (cheminProcessus.getText().isBlank())
+        if (cheminProcessus.getText().isBlank()) {
             manquants.add("Fichier des processus");
-        if (cheminRessources.getText().isBlank())
+        }
+        if (cheminRessources.getText().isBlank()) {
             manquants.add("Fichier des ressources");
-        if (cheminEnergie.getText().isBlank())
+        }
+        if (cheminEnergie.getText().isBlank()) {
             manquants.add("Fichier d'énergie");
-        if (cheminDossierSortie.getText().isBlank())
+        }
+        if (cheminDossierSortie.getText().isBlank()) {
             manquants.add("Dossier de sortie");
+        }
 
-        if (verifCheck().isEmpty())
+        if (verifCheck().isEmpty()) {
             manquants.add("Au moins un algorithme");
+        }
 
         // Le quantum n'est obligatoire que si Round Robin est coché
         if (ckbRR.isSelected()) {
@@ -216,16 +231,24 @@ public class MainController {
         return true;
     }
 
-    private String verifCheck(){
+    private String verifCheck() {
         List<String> ordo = new ArrayList<>();
-        if (ckbFIFO.isSelected()) ordo.add("FIFO");
-        if (ckbRR.isSelected()) ordo.add("RR");
-        if (ckbPriorite.isSelected()) ordo.add("Priorite");
-        if (ckbEDF.isSelected()) ordo.add("EDF");
+        if (ckbFIFO.isSelected()) {
+            ordo.add("FIFO");
+        }
+        if (ckbRR.isSelected()) {
+            ordo.add("RR");
+        }
+        if (ckbPriorite.isSelected()) {
+            ordo.add("Priorite");
+        }
+        if (ckbEDF.isSelected()) {
+            ordo.add("EDF");
+        }
         return String.join(",", ordo);
     }
-    
-        public void executerCommandePython() {
+
+    public void executerCommandePython() {
         // Lancer un script python dans un thread séparé pour ne PAS bloquer l’UI
 
         // Création du thread
@@ -243,7 +266,6 @@ public class MainController {
                 // Attendre la fin du processus
                 int exitCode = processPython.waitFor();
 
-
             } catch (IOException | InterruptedException e) {
                 e.printStackTrace();
             }
@@ -252,5 +274,7 @@ public class MainController {
         // Démarrer le thread
         lanceurPython.start();
     }
+
+
 
 }
