@@ -106,13 +106,11 @@
                </content>
             </Tab>
 
-            <Tab text="Vue processeurs" />
-
-            <!-- <Tab text="Vue processeurs">
+            <Tab text="Vue processeurs">
                <content>
-                  <fx:include source="processus-gantt.fxml" />
+                  <fx:include source="processeur_gantt.fxml" />
                </content>
-            </Tab> -->
+            </Tab>
             
             <Tab text="Vue processus">
                <content>
