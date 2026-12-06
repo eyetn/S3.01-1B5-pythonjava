@@ -1,0 +1,138 @@
+# Documentation technique : visualisation d'ordonnancement de processus
+
+**Sommaire**
+1. [Présentation et lancement](#1-présentation-et-lancement)
+2. [Architecture, modèles et données](#2-architecture-modèles-et-données)
+3. [Dépendances](#3-dépendances)
+4. [Interfaces et composants graphiques](#4-interfaces-et-composants-graphiques)
+5. [Fonctionnalités réalisées et répartition](#5-fonctionnalités-réalisées-et-répartition)
+
+---
+
+## 1. Présentation et lancement
+
+Quand plusieurs programmes tournent en même temps sur un ordinateur, quelqu'un doit décider lequel s'exécute, à quel moment et sur quel processeur. Cette décision s'appelle l'ordonnancement. Notre application permet de la visualiser et de comparer plusieurs façons de la prendre (FIFO, Round-Robin, EDF et Priorité) sur les mêmes processus. Elle s'adresse à des étudiants qui découvrent le sujet après un cours d'introduction. Elle ajoute deux contraintes : la mémoire (RAM) est partagée, et les processeurs ne peuvent tourner que si l'énergie renouvelable disponible le permet.
+
+Côté Java, l'application propose quatre écrans :
+- un onglet *Config*, qui permet de choisir les fichiers et les algorithmes, puis de lancer le calcul ;
+- un onglet *Vue processus*, avec le Gantt de chaque processus ;
+- un onglet *Vue processeurs*, avec ce que fait chaque processeur à chaque instant ;
+- un onglet *Métriques générales*.
+
+### Lancement
+
+Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, car tous les chemins sont relatifs à cette racine. Commande du `.jar` : `[à compléter]`.
+  
+### Vocabulaire
+
+- **Processus** : un programme à exécuter.
+- **Processeur (CPU)** : ce qui l'exécute.
+- **RAM** : la mémoire que se partagent les processus en cours.
+- **Quantum** : le temps maximum accordé à un processus avant de passer au suivant (Round-Robin).
+- **Priorité** : les processus dont la valeur est la plus haute passent en premier.
+- **Deadline** : la date limite de fin d'un processus (EDF).
+
+## 2. Architecture, modèles et données
+
+Java gère la configuration et l'affichage, Python gère le calcul, et ils échangent des fichiers.
+
+```text
+Java (onglet Config) ──écrit──► config.txt
+                                    │
+processus.csv, ressources.json,     │ lus par
+energie.csv ────────────────────────▼
+                     Python (main.py → fifo / EDF / roundrobin / priorite)
+                                    │ écrit
+                                    ▼
+      resultats_<algo>_allocations.csv, resultats_<algo>_global.csv, metriques.csv
+                                    │ lus par
+                                    ▼
+          Java (Gantt par processus, tableau par processeur, métriques)
+```
+
+### Packages Java
+
+- `launcher.model` : `ModifConfig` (lit et écrit `config.txt`) et `Allocation`.
+- `launcher.controller` : un contrôleur par écran.
+- `resources/launcher/view` : les fichiers FXML.
+
+Ce découpage modèle / contrôleur / vue suit le principe MVC. 
+
+### Modules Python (`python/src`)
+
+- `main.py` : orchestre les politiques.
+- `config_extrude.py` : lit la configuration et les fichiers d'entrée.
+- `script_ecriture.py` : écrit les résultats.
+- `fifo.py`, `EDF.py`, `roundrobin.py`, `priorite.py` : une politique par fichier.
+- `fonction_communes.py` : fonctions partagées (RAM, énergie, libération des CPU).
+
+### Fichiers
+
+| Fichier | Rôle | Emplacement |
+|---|---|---|
+| `config.txt` | fichiers à lire et à écrire, algorithmes, quantum | `python/ressources/` ou `python/inputs/TestN/` |
+| `processus.csv` | id, soumission, durée, RAM, priorité, deadline | `python/inputs/TestN/` |
+| `ressources.json` | nombre de CPU, RAM totale, énergie par CPU | `python/inputs/TestN/` |
+| `energie.csv` | énergie disponible à chaque instant | `python/inputs/TestN/` |
+| `resultats_<algo>_allocations.csv` | id, début, fin, CPU | `python/outputs/TestN/` |
+| `resultats_<algo>_global.csv` | id, soumission, début, fin, RAM | `python/outputs/TestN/` |
+| `metriques.csv` | attente, réponse, makespan, énergie, taux | `python/outputs/TestN/` |
+
+### Quand chacun travaille
+
+Au lancement du calcul, Java démarre Python dans un thread séparé (`python python/src/main.py`) pour ne pas figer l'interface. Quand Python a fini d'écrire les CSV, les vues Java les relisent.
+
+---
+
+## 3. Dépendances
+
+- **JavaFX (Base, Graphics, Controls)** : composants graphiques.
+- **JavaFX FXML** : chargement des vues décrites en FXML.
+- **FlexGanttFX (`view` et `extras`)** : diagramme de Gantt de la vue par processus.
+
+---
+
+## 4. Interfaces et composants graphiques
+
+### Tableau par processeur
+
+Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_gantt.fxml`.
+
+- **Question traitée** : que fait chaque processeur, et à quel moment ?
+- **Données affichées** : le fichier d'allocations de l'algorithme choisi (id, début, fin, CPU).
+- **Composant retenu** : un `GridPane`, avec une ligne par CPU, une colonne par instant, et l'id du processus dans la case.
+- **Composants écartés** : le `Canvas`, car l'équipe construit ses vues dans Scene Builder, et FlexGanttFX, trop lourd pour un affichage aussi simple.
+- **Pourquoi à la main** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres).
+- **Si les données augmentent** : une case est créée par CPU et par instant, donc le tableau devient large, sans zoom.
+
+
+## 5. Fonctionnalités réalisées et répartition
+
+| Fonctionnalité | Fichiers principaux | Qui |
+|---|---|---|
+| Lecture, exécution et écriture des fichiers, extrude | `config_extrude.py`, `script_ecriture.py` | Tom |
+| Politique Priorité | `priorite.py` | Tom |
+| Politique Round-Robin | `roundrobin.py` | Etienne |
+| Politique FIFO | `fifo.py`, `fonction_communes.py` | Taïna |
+| Politique EDF et `main.py` | `EDF.py`, `main.py` | Anthony |
+| Gantt par processus | `ProcessusGanttController`, `VueGanttProcessus` | Anthony |
+| Gantt par processeur | `GanttProcesseursController`, `Allocation`, `processeur_gantt.fxml` | Taïna |
+| Config, lancement de Python, métriques, reste de l'interface | `MainController`, `ModifConfig`, `metriques-generales.fxml` | Etienne et Tom |
+
+## 6. Tests manuels, limites et suite
+
+### Scénarios
+
+1. **Lancement normal** : `Test1`, tous les algorithmes. Les CSV de sortie sont créés et les vues s'affichent.
+2. **Fichier absent** : Python s'arrête sur `FileNotFoundError`. Réaction de l'interface : `[à tester]`.
+3. **Seconde exécution** : les fichiers sont écrasés, avec des résultats identiques. `[à tester]`
+4. **Jeu plus grand** : `Test5` (un processus de durée 250). `[à tester]`
+5. **Échec de Python** : une valeur non numérique dans `processus.csv` provoque une `ValueError`. `[à tester]`
+
+### Limites constatées
+
+- `config.txt` est versionné avec des chemins absolus propres à chaque machine : chaque `git pull` peut casser l'affichage.
+- Java passe `param1` à `main.py`, qui l'ignore.
+- Après la fin du fichier d'énergie, Priorité semble répéter le profil alors que les autres politiques considèrent l'énergie nulle. Avec `Test5`, les résultats ne sont pas comparables.
+- Les erreurs Python s'affichent comme des plantages.
+- Le sujet impose `Code/`, `Inputs/` et `Outputs/`, alors que le dépôt utilise `src/`, `inputs/` et `outputs/`.
