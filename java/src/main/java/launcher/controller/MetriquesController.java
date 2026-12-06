@@ -14,6 +14,9 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import launcher.model.Metriques;
 
+/**
+ * Contrôleur de l'onglet de visualisation des métriques générales
+ */
 public class MetriquesController {
 
     // Composants récupérés depuis le fichier FXML
