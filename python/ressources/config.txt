@@ -2,26 +2,26 @@
 fichier_processus = C:\Users\tanou\Downloads\processus.csv
 fichier_ressources = C:\Users\tanou\Downloads\ressources.json
 energie = C:\Users\tanou\Downloads\energie.csv
-algorithmes = FIFO
+algorithmes = FIFO,Priorite
 
 # Fichiers de sortie pour FIFO
-fichier_global_FIFO = C:\Users\tanou\Desktop/fichier_global_FIFO
-fichier_allocations_FIFO = C:\Users\tanou\Desktop/fichier_allocations_FIFO
+fichier_global_FIFO = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_global_FIFO
+fichier_allocations_FIFO = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_allocations_FIFO
 
 # Fichiers de sortie pour RR
-fichier_global_RoundRobin = C:\Users\tanou\Desktop/fichier_global_RoundRobin
-fichier_allocations_RoundRobin = C:\Users\tanou\Desktop/fichier_allocations_RoundRobin
+fichier_global_RoundRobin = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_global_RoundRobin
+fichier_allocations_RoundRobin = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_allocations_RoundRobin
 
 # Fichiers de sortie pour EDF
-fichier_global_EDF = C:\Users\tanou\Desktop/fichier_global_EDF
-fichier_allocations_EDF = C:\Users\tanou\Desktop/fichier_allocations_EDF
+fichier_global_EDF = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_global_EDF
+fichier_allocations_EDF = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_allocations_EDF
 
 # Fichiers de sortie pour Priorite
-fichier_global_Priorite = C:\Users\tanou\Desktop/fichier_global_Priorite
-fichier_allocations_Priorite = C:\Users\tanou\Desktop/fichier_allocations_Priorite
+fichier_global_Priorite = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_global_Priorite
+fichier_allocations_Priorite = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_allocations_Priorite
 
 # Fichier métriques commun
-fichier_metriques = C:\Users\tanou\Desktop/fichier_metriques
+fichier_metriques = C:\Users\tanou\Documents\test_app_java_python_sae/fichier_metriques
 
 # Paramètres
 quantum = 

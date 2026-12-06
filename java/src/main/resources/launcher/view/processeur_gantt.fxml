@@ -5,6 +5,8 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Spinner?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -19,6 +21,22 @@
                 <Label text="Choix de l'algo à visualiser :" />
                 <ChoiceBox fx:id="choixAlgorithme" onAction="#actionChoisir" prefWidth="150.0" />
                 <Button mnemonicParsing="false" onAction="#actionActualiser" text="Actualiser" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="CPU affichés :" />
+                <HBox fx:id="boxCpu" alignment="CENTER_LEFT" spacing="10.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Début :" />
+                <Spinner fx:id="spinnerDebut" editable="true" prefWidth="80.0" />
+                <Label text="Fin (exclue) :" />
+                <Spinner fx:id="spinnerFin" editable="true" prefWidth="80.0" />
+                <Label text="Zoom :" />
+                <Slider fx:id="sliderZoom" max="100.0" min="10.0" prefWidth="150.0" value="30.0" />
             </children>
         </HBox>
         <Label fx:id="messageEtat" />
