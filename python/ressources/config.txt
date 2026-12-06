@@ -1,40 +1,40 @@
 # Configuration de l'ordonnanceur
-fichier_processus = 
-fichier_ressources = 
-energie = 
+fichier_processus = /home/etienne/Documents/COURS/S3/SAE3/repoPYJAVA/python/ressources/processus.csv
+fichier_ressources = /home/etienne/Documents/COURS/S3/SAE3/repoPYJAVA/python/ressources/ressources.json
+energie = /home/etienne/Documents/COURS/S3/SAE3/repoPYJAVA/python/ressources/energie.csv
 algorithmes = FIFO,RR,Priorite,EDF
-fichier_processus = 
-fichier_ressources = 
-energie = 
+fichier_processus = /home/etienne/Documents/COURS/S3/SAE3/repoPYJAVA/python/ressources/processus.csv
+fichier_ressources = /home/etienne/Documents/COURS/S3/SAE3/repoPYJAVA/python/ressources/ressources.json
+energie = /home/etienne/Documents/COURS/S3/SAE3/repoPYJAVA/python/ressources/energie.csv
 algorithmes = FIFO,RR,Priorite,EDF
 
 # Fichiers de sortie pour FIFO
-fichier_global_FIFO = 
-fichier_allocations_FIFO = 
-fichier_global_FIFO = 
-fichier_allocations_FIFO = 
+fichier_global_FIFO = /home/etienne/Téléchargements/tets/fichier_global_FIFO
+fichier_allocations_FIFO = /home/etienne/Téléchargements/tets/fichier_allocations_FIFO
+fichier_global_FIFO = /home/etienne/Téléchargements/tets/fichier_global_FIFO
+fichier_allocations_FIFO = /home/etienne/Téléchargements/tets/fichier_allocations_FIFO
 
 # Fichiers de sortie pour RR
-fichier_global_RoundRobin = 
-fichier_allocations_RoundRobin = 
-fichier_global_RoundRobin = 
-fichier_allocations_RoundRobin = 
+fichier_global_RoundRobin = /home/etienne/Téléchargements/tets/fichier_global_RoundRobin
+fichier_allocations_RoundRobin = /home/etienne/Téléchargements/tets/fichier_allocations_RoundRobin
+fichier_global_RoundRobin = /home/etienne/Téléchargements/tets/fichier_global_RoundRobin
+fichier_allocations_RoundRobin = /home/etienne/Téléchargements/tets/fichier_allocations_RoundRobin
 
 # Fichiers de sortie pour EDF
-fichier_global_EDF = 
-fichier_allocations_EDF = 
-fichier_global_EDF = 
-fichier_allocations_EDF = 
+fichier_global_EDF = /home/etienne/Téléchargements/tets/fichier_global_EDF
+fichier_allocations_EDF = /home/etienne/Téléchargements/tets/fichier_allocations_EDF
+fichier_global_EDF = /home/etienne/Téléchargements/tets/fichier_global_EDF
+fichier_allocations_EDF = /home/etienne/Téléchargements/tets/fichier_allocations_EDF
 
 # Fichiers de sortie pour Priorite
-fichier_global_Priorite = 
-fichier_allocations_Priorite = 
-fichier_global_Priorite = 
-fichier_allocations_Priorite = 
+fichier_global_Priorite = /home/etienne/Téléchargements/tets/fichier_global_Priorite
+fichier_allocations_Priorite = /home/etienne/Téléchargements/tets/fichier_allocations_Priorite
+fichier_global_Priorite = /home/etienne/Téléchargements/tets/fichier_global_Priorite
+fichier_allocations_Priorite = /home/etienne/Téléchargements/tets/fichier_allocations_Priorite
 
 # Fichier métriques commun
-fichier_metriques = 
-fichier_metriques = 
+fichier_metriques = /home/etienne/Téléchargements/tets/fichier_metriques
+fichier_metriques = /home/etienne/Téléchargements/tets/fichier_metriques
 
 # Paramètres
-quantum = 
+quantum = 2

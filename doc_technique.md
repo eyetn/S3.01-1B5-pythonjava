@@ -129,13 +129,23 @@ Classes et fichiers : `ProcessusGanttController`, `VueGanttProcessus`, `processu
 
 ### Métriques générales 
 
-* donner l'image de la visualisation.
-* quelle question utilisateur la vue permet-elle de traiter ?
-* quelles données affiche-t-elle ?
-* quel composant JavaFX standard a été envisagé ?
-* pourquoi le composant retenu est-il adapté ?
-* si la vue est construite à la main, par exemple un Gantt avec `HBox`, `VBox` et `Rectangle`, quelle propriété nécessaire ne couvre pas un composant standard ?
-* que se passe-t-il si le nombre de processus, d'algorithmes ou de séries augmente ?
+#### Visualisations :
+
+Visualisation 1 : Tps d'attente, de réponse et makespan par algorithme
+![visualisation 1](/images/vis1.png "Visualisation 1")
+
+Visualisation 2 : Énergie consommée / disponible par algorithme
+![visualisation 2](/images/vis2.png "Visualisation 2")
+
+Visualisation 3 : Taux d'utilisation des processeurs par algorithme
+![visualisation 2](/images/vis3.png "Visualisation 3")
+
+- **Question traitée** : Quelles sont les mesures qui résultent du choix d'ordonnancement ? Comment chaque algorithme a t-il performé comparé aux autres ?
+- **Données affichées** : les fichiers `processus.csv`, `resultats_<algo>_global.csv` et `resultats_<algo>_allocations.csv` de l'algorithme choisi. Une ligne par processus, avec ses périodes d'attente (jaune), d'exécution (bleu), sa fin (vert) ou son échec s'il n'a jamais été exécuté (rouge). L'axe est en unités de temps simulées (t).
+- **Composant retenu** : le `GanttChart` de FlexGanttFX, une ligne par processus et une barre par période. Des cases à cocher permettent de choisir les processus affichés, et le bouton  Actualiser  relit les résultats.
+- **Composants écartés** : le `GridPane` du Gantt par processeur, illisible quand un processus attend longtemps, et un dessin à la main (`Canvas`, `Rectangle`), où il faudrait coder l'axe, le zoom et le défilement.
+- **Pourquoi FlexGanttFX** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres de longueur proportionnelle à la durée). FlexGanttFX fournit l'axe, le zoom et le défilement.
+- **Si les données augmentent** : il y a une ligne et une case à cocher de plus par processus, donc il faut défiler et filtrer. Un seul algorithme est affiché à la fois. Avec un processus très long (`Test5`), les périodes courtes deviennent difficiles à voir sans zoom.
 
 
 ## 5. Fonctionnalités réalisées et répartition
