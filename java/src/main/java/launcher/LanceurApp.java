@@ -33,9 +33,7 @@ public class LanceurApp extends Application{
             primaryStage.show();
 
             ctrl.setFenetrePrincipale(primaryStage);
-
-            // primaryStage.setOnCloseRequest(e -> actionQuitter(txt));
-
+            
         } catch (IOException e) {
             System.out.println("Ressource XML non dispo");
             e.printStackTrace();

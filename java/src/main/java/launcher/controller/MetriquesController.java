@@ -49,6 +49,7 @@ public class MetriquesController {
     /**
      * Récupère le chemin du fichier de métriques depuis le fichier de
      * configuration de Python.
+     * @return Le chemin du ficher de métriques
      */
     private Path recupererCheminMetriques() throws IOException {
 
@@ -85,7 +86,7 @@ public class MetriquesController {
      * un objet Metriques.
      *
      * @param chemin : chemin du fichier csv contenant les métriques
-     * @return liste de Metriques (cf. model/Metriques.java)
+     * @return Liste de Metriques (cf. model/Metriques.java)
      */
     private List<Metriques> lireMetriques(Path chemin) throws IOException {
 
@@ -133,8 +134,9 @@ public class MetriquesController {
     }
 
     /**
-     * Affiche les trois métriques temporelles. Une série correspond à une
-     * couleur dans le graphique.
+     * Affiche les trois métriques temporelles.
+     * Une série correspond à une couleur dans le graphique.
+     * @param liste : Liste de Metriques (cf. model/Metriques.java)
      */
     private void afficherTemps(List<Metriques> liste) {
 
@@ -142,34 +144,24 @@ public class MetriquesController {
         grapheTemps.getData().clear();
 
         // Créer une série par métrique
-        XYChart.Series<String, Number> attente
-                = new XYChart.Series<>();
+        XYChart.Series<String, Number> attente = new XYChart.Series<>();
         attente.setName("Temps d'attente moyen");
 
-        XYChart.Series<String, Number> reponse
-                = new XYChart.Series<>();
+        XYChart.Series<String, Number> reponse = new XYChart.Series<>();
         reponse.setName("Temps de réponse moyen");
 
-        XYChart.Series<String, Number> makespan
-                = new XYChart.Series<>();
+        XYChart.Series<String, Number> makespan = new XYChart.Series<>();
         makespan.setName("Makespan");
 
         // Ajouter les valeurs de chaque algorithme
         for (Metriques m : liste) {
 
             String algo = m.algorithme();
+            attente.getData().add(new XYChart.Data<>(algo, m.tempsAttente()));
 
-            attente.getData().add(
-                    new XYChart.Data<>(algo, m.tempsAttente())
-            );
+            reponse.getData().add(new XYChart.Data<>(algo, m.tempsReponse()));
 
-            reponse.getData().add(
-                    new XYChart.Data<>(algo, m.tempsReponse())
-            );
-
-            makespan.getData().add(
-                    new XYChart.Data<>(algo, m.makespan())
-            );
+            makespan.getData().add(new XYChart.Data<>(algo, m.makespan()));
         }
 
         // Ajouter les séries au graphique
@@ -180,6 +172,7 @@ public class MetriquesController {
 
     /**
      * Compare l'énergie consommée et disponible pour chaque algorithme.
+     * @param liste : Liste de Metriques (cf. model/Metriques.java)
      */
     private void afficherEnergie(List<Metriques> liste) {
 
@@ -214,6 +207,7 @@ public class MetriquesController {
 
     /**
      * Affiche le pourcentage d'utilisation énergétique.
+     * @param liste : Liste de Metriques (cf. model/Metriques.java)
      */
     private void afficherTaux(List<Metriques> liste) {
 
@@ -237,8 +231,7 @@ public class MetriquesController {
     }
 
     /**
-     * Recharge les résultats et actualise les trois graphiques. Cette méthode
-     * peut être liée à un bouton ou à un événement.
+     * Charge/recharge les résultats et actualise les trois graphiques.
      */
     @FXML
     public void actualiser() {
