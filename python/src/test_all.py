@@ -6,7 +6,7 @@ from EDF import ordonnancer as ordonnancer_edf
 from fifo import ordonnancer as ordonnancer_fifo
 from priorite import ordonnanceur_priorite
 from roundrobin import *
-from script_ecriture import detail_info, global_info
+from script_ecriture import detail_info, global_info, metriques_global
 
 Dossier_src = os.path.dirname(os.path.abspath(__file__))
 Racine = os.path.dirname(os.path.dirname(Dossier_src))
@@ -40,20 +40,25 @@ def formater(proc, allocs):
             else:
                 res += [(pid, t, v4, ram[pid]) for t in range(int(v2), int(v3))]
 
-    # Ne garder que les processus ayant reçu au moins une allocation CPU
-    # pour éviter IndexError dans global_info si un processus n'a pas pu s'exécuter
     pids_executes = {pid for pid, _, cpu, _ in res if cpu is not None}
     return [ligne for ligne in res if ligne[0] in pids_executes]
 
 
 def main(config_path="python/ressources/config.txt"):
+    os.chdir(Racine)
     config_path = chemin(config_path)
     cfg = config_ordonnanceur(config_path)
+
+    if "fichier_metriques" in cfg:
+        chemin(cfg["fichier_metriques"][0], sortie=True)
+
     res_path, proc_path, en_path = (chemin(cfg[k]) for k in
                                     ("fichier_ressources", "fichier_processus", "energie"))
     ressources = ressources_json(res_path)
     processus = content_csv(proc_path)
     energies = content_csv(en_path)
+
+    premier_algo = True
 
     for algo in ",".join(cfg["algorithmes"]).replace(" ", "").upper().split(","):
         if algo == "FIFO":
@@ -72,16 +77,19 @@ def main(config_path="python/ressources/config.txt"):
         elif algo == "PRIORITE":
             s = {k: chemin(v, sortie=True) for k, v in config_sortiePriorite(config_path).items()}
             r = ordonnanceur_priorite(en_path, proc_path, res_path)
+            pids_executes = {pid for pid, _, cpu, _ in r if cpu is not None}
+            r = [ligne for ligne in r if ligne[0] in pids_executes]
             nom = "Priorite"
         else:
             continue
 
         if not r:
             print(f"Aucune allocation générée pour {nom}")
-            continue
 
         global_info(s[f"fichier_global_{nom}"], r)
         detail_info(s[f"fichier_allocations_{nom}"], r)
+        metriques_global(config_path, r, nom, ecrase=premier_algo)
+        premier_algo = False
 
 
 if __name__ == "__main__":
