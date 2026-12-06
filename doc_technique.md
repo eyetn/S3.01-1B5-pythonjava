@@ -118,6 +118,15 @@ Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_ga
 
 ### Gantt par processus
 
+Classes et fichiers : `ProcessusGanttController`, `VueGanttProcessus`, `processus-gantt.fxml`.
+ 
+- **Question traitée** : pour chaque processus, quand a-t-il attendu, quand s'est-il exécuté et sur quel CPU, et a-t-il fini ou échoué ?
+- **Données affichées** : les fichiers `processus.csv`, `resultats_<algo>_global.csv` et `resultats_<algo>_allocations.csv` de l'algorithme choisi. Une ligne par processus, avec ses périodes d'attente (jaune), d'exécution (bleu), sa fin (vert) ou son échec s'il n'a jamais été exécuté (rouge). L'axe est en unités de temps simulées (t).
+- **Composant retenu** : le `GanttChart` de FlexGanttFX, une ligne par processus et une barre par période. Des cases à cocher permettent de choisir les processus affichés, et le bouton  Actualiser  relit les résultats.
+- **Composants écartés** : le `GridPane` du Gantt par processeur, illisible quand un processus attend longtemps, et un dessin à la main (`Canvas`, `Rectangle`), où il faudrait coder l'axe, le zoom et le défilement.
+- **Pourquoi FlexGanttFX** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres de longueur proportionnelle à la durée). FlexGanttFX fournit l'axe, le zoom et le défilement.
+- **Si les données augmentent** : il y a une ligne et une case à cocher de plus par processus, donc il faut défiler et filtrer. Un seul algorithme est affiché à la fois. Avec un processus très long (`Test5`), les périodes courtes deviennent difficiles à voir sans zoom.
+
 ### Métriques générales 
 
 * donner l'image de la visualisation.
