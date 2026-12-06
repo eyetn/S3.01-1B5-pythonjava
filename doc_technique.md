@@ -1,4 +1,4 @@
-# Documentation technique : visualisation d'ordonnancement de processus
+# Documentation technique 
 
 **Sommaire**
 1. [Présentation et lancement](#1-présentation-et-lancement)
@@ -6,6 +6,7 @@
 3. [Dépendances](#3-dépendances)
 4. [Interfaces et composants graphiques](#4-interfaces-et-composants-graphiques)
 5. [Fonctionnalités réalisées et répartition](#5-fonctionnalités-réalisées-et-répartition)
+6. [Tests manuels, limites et suite](#6-tests-manuels-limites-et-suite)
 
 ---
 
@@ -21,7 +22,18 @@ Côté Java, l'application propose quatre écrans :
 
 ### Lancement
 
-Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, car tous les chemins sont relatifs à cette racine. Commande du `.jar` : `[à compléter]`.
+Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, 
+car tous les chemins sont relatifs à cette racine.
+
+### système d'exploitation
+
+windows, linux
+
+### Données minimales. 
+
+Dans l'onglet Config, choisir les fichiers de python/inputs/Test1/ (processus, ressources, énergie) et les fichiers de sortie, puis lancer l'ordonnancement. 
+Résultat attendu : dans Vue processeurs, avec FIFO, CPU1 affiche P1 (7 à 12) puis P3 (12 à 18), et CPU2 affiche P2 (8 à 11).
+
   
 ### Vocabulaire
 
@@ -83,7 +95,6 @@ Ce découpage modèle / contrôleur / vue suit le principe MVC.
 Au lancement du calcul, Java démarre Python dans un thread séparé (`python python/src/main.py`) pour ne pas figer l'interface. Quand Python a fini d'écrire les CSV, les vues Java les relisent.
 
 ---
-
 ## 3. Dépendances
 
 - **JavaFX (Base, Graphics, Controls)** : composants graphiques.
@@ -94,7 +105,7 @@ Au lancement du calcul, Java démarre Python dans un thread séparé (`python py
 
 ## 4. Interfaces et composants graphiques
 
-### Tableau par processeur
+### Gantt par processeur
 
 Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_gantt.fxml`.
 
@@ -103,7 +114,28 @@ Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_ga
 - **Composant retenu** : un `GridPane`, avec une ligne par CPU, une colonne par instant, et l'id du processus dans la case.
 - **Composants écartés** : le `Canvas`, car l'équipe construit ses vues dans Scene Builder, et FlexGanttFX, trop lourd pour un affichage aussi simple.
 - **Pourquoi à la main** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres).
-- **Si les données augmentent** : une case est créée par CPU et par instant, donc le tableau devient large, sans zoom.
+- **Si les données augmentent** : une case est créée par CPU et par instant, donc le tableau devient large.
+
+### Gantt par processus
+
+Classes et fichiers : `ProcessusGanttController`, `VueGanttProcessus`, `processus-gantt.fxml`.
+ 
+- **Question traitée** : pour chaque processus, quand a-t-il attendu, quand s'est-il exécuté et sur quel CPU, et a-t-il fini ou échoué ?
+- **Données affichées** : les fichiers `processus.csv`, `resultats_<algo>_global.csv` et `resultats_<algo>_allocations.csv` de l'algorithme choisi. Une ligne par processus, avec ses périodes d'attente (jaune), d'exécution (bleu), sa fin (vert) ou son échec s'il n'a jamais été exécuté (rouge). L'axe est en unités de temps simulées (t).
+- **Composant retenu** : le `GanttChart` de FlexGanttFX, une ligne par processus et une barre par période. Des cases à cocher permettent de choisir les processus affichés, et le bouton  Actualiser  relit les résultats.
+- **Composants écartés** : le `GridPane` du Gantt par processeur, illisible quand un processus attend longtemps, et un dessin à la main (`Canvas`, `Rectangle`), où il faudrait coder l'axe, le zoom et le défilement.
+- **Pourquoi FlexGanttFX** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres de longueur proportionnelle à la durée). FlexGanttFX fournit l'axe, le zoom et le défilement.
+- **Si les données augmentent** : il y a une ligne et une case à cocher de plus par processus, donc il faut défiler et filtrer. Un seul algorithme est affiché à la fois. Avec un processus très long (`Test5`), les périodes courtes deviennent difficiles à voir sans zoom.
+
+### Métriques générales 
+
+* donner l'image de la visualisation.
+* quelle question utilisateur la vue permet-elle de traiter ?
+* quelles données affiche-t-elle ?
+* quel composant JavaFX standard a été envisagé ?
+* pourquoi le composant retenu est-il adapté ?
+* si la vue est construite à la main, par exemple un Gantt avec `HBox`, `VBox` et `Rectangle`, quelle propriété nécessaire ne couvre pas un composant standard ?
+* que se passe-t-il si le nombre de processus, d'algorithmes ou de séries augmente ?
 
 
 ## 5. Fonctionnalités réalisées et répartition
@@ -124,10 +156,9 @@ Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_ga
 ### Scénarios
 
 1. **Lancement normal** : `Test1`, tous les algorithmes. Les CSV de sortie sont créés et les vues s'affichent.
-2. **Fichier absent** : Python s'arrête sur `FileNotFoundError`. Réaction de l'interface : `[à tester]`.
-3. **Seconde exécution** : les fichiers sont écrasés, avec des résultats identiques. `[à tester]`
-4. **Jeu plus grand** : `Test5` (un processus de durée 250). `[à tester]`
-5. **Échec de Python** : une valeur non numérique dans `processus.csv` provoque une `ValueError`. `[à tester]`
+2. **Fichier manquant** : Python s'arrête sur `FileNotFoundError`. Réaction de l'interface : lance un pop-up qui indique qu'il manque un fichier.
+3. **Jeu plus grand** : `Test5` (un processus de durée 250). `le gantt processeur affiche le CPU occupé pendant 250 t mais ne montre pas le processus d'après et le gantt processus fait la même chose et indique qu'il y'a une erreur d'execution `
+4. **Échec de Python** : une valeur non numérique dans `processus.csv` provoque une `ValueError`. `le gantt processus renvoie une erreur`
 
 ### Limites constatées
 
