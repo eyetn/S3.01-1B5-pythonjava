@@ -29,6 +29,11 @@ car tous les chemins sont relatifs à cette racine.
 
 windows, linux
 
+### Données minimales. 
+
+Dans l'onglet Config, choisir les fichiers de python/inputs/Test1/ (processus, ressources, énergie) et les fichiers de sortie, puis lancer l'ordonnancement. 
+Résultat attendu : dans Vue processeurs, avec FIFO, CPU1 affiche P1 (7 à 12) puis P3 (12 à 18), et CPU2 affiche P2 (8 à 11).
+
   
 ### Vocabulaire
 
