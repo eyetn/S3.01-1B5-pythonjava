@@ -1,4 +1,4 @@
-# Documentation technique : visualisation d'ordonnancement de processus
+# Documentation technique 
 
 **Sommaire**
 1. [Présentation et lancement](#1-présentation-et-lancement)
