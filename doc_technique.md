@@ -124,10 +124,9 @@ Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_ga
 ### Scénarios
 
 1. **Lancement normal** : `Test1`, tous les algorithmes. Les CSV de sortie sont créés et les vues s'affichent.
-2. **Fichier absent** : Python s'arrête sur `FileNotFoundError`. Réaction de l'interface : `[à tester]`.
-3. **Seconde exécution** : les fichiers sont écrasés, avec des résultats identiques. `[à tester]`
-4. **Jeu plus grand** : `Test5` (un processus de durée 250). `[à tester]`
-5. **Échec de Python** : une valeur non numérique dans `processus.csv` provoque une `ValueError`. `[à tester]`
+2. **Fichier manquant** : Python s'arrête sur `FileNotFoundError`. Réaction de l'interface : lance un pop-up qui indique qu'il manque un fichier.
+3. **Jeu plus grand** : `Test5` (un processus de durée 250). `le gantt processeur affiche le CPU occupé pendant 250 t mais ne montre pas le processus d'après et le gantt processus fait la même chose et indique qu'il y'a une erreur d'execution `
+4. **Échec de Python** : une valeur non numérique dans `processus.csv` provoque une `ValueError`. `le gantt processus renvoie une erreur`
 
 ### Limites constatées
 
