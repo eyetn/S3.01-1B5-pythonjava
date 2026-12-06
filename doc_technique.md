@@ -24,6 +24,11 @@ Côté Java, l'application propose quatre écrans :
 
 Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, 
 car tous les chemins sont relatifs à cette racine.
+
+### système d'exploitation
+
+windows, linux
+
   
 ### Vocabulaire
 
@@ -83,10 +88,6 @@ Ce découpage modèle / contrôleur / vue suit le principe MVC.
 ### Quand chacun travaille
 
 Au lancement du calcul, Java démarre Python dans un thread séparé (`python python/src/main.py`) pour ne pas figer l'interface. Quand Python a fini d'écrire les CSV, les vues Java les relisent.
-
-### système d'exploitation
-
-windows, linux
 
 ---
 ## 3. Dépendances
