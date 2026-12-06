@@ -6,7 +6,7 @@ from config_extrude import *
 from EDF import ordonnancer as ordonnancer_edf
 from fifo import ordonnancer as ordonnancer_fifo
 from priorite import ordonnanceur_priorite
-from roundrobin import RoundRobin
+from roundrobin import ordonnancer as ordonnancer_rr
 from script_ecriture import detail_info, global_info, metriques_global
 
 Dossier_src = os.path.dirname(os.path.abspath(__file__))
@@ -27,20 +27,14 @@ def formater(proc, allocs, intervalles=False):
     ram = dict(zip(proc["id_processus"], map(int, proc["ram_necessaire"])))
     executions = []
 
-    if intervalles:
-        for pid, debut, fin, cpu in allocs:
-            executions.extend(
-                (pid, instant, cpu, ram[pid])
-                for instant in range(int(debut), int(fin))
-            )
-    else:
-        executions = [
-            (pid, int(instant), cpu, int(ram_proc))
-            for pid, instant, cpu, ram_proc in allocs
-            if cpu is not None
-        ]
+    executions = [
+        (pid, int(instant), cpu, int(ram_proc))
+        for pid, instant, cpu, ram_proc in allocs
+        if cpu is not None
+    ]
 
     processus_alloues = {pid for pid, _, _, _ in executions}
+    
     soumissions = [
         (pid, int(date), None, ram[pid])
         for pid, date in zip(proc["id_processus"], proc["date_soumission"])
@@ -62,13 +56,6 @@ def main(config_path="python/ressources/config.txt"):
     processus = content_csv(proc_path)
     energies = content_csv(en_path)
 
-    energie = [
-        {"instant": int(i), "energie_disponible": int(e)}
-        for i, e in zip(energies["instant"], energies["energie_disponible"])
-    ]
-
-    liste = [dict(zip(processus, vals)) for vals in zip(*processus.values())]
-
     premier = True
 
     for algo in ",".join(cfg["algorithmes"]).replace(" ", "").upper().split(","):
@@ -81,7 +68,7 @@ def main(config_path="python/ressources/config.txt"):
         elif algo == "RR":
             s = config_sortieRR(config_path)
             q = int(config_quantum(config_path)["quantum"])
-            allocations = RoundRobin(liste, ressources, energie, q).ordonnancer()
+            allocations = ordonnancer_rr(processus, ressources, energies, q)
             nom = "RoundRobin"
 
         elif algo in ("EDF", "EFF"):
@@ -99,11 +86,7 @@ def main(config_path="python/ressources/config.txt"):
 
         s = {k: chemin(v, sortie=True) for k, v in s.items()}
 
-        r = formater(
-            processus,
-            allocations,
-            intervalles=nom == "RoundRobin",
-        )
+        r = formater(processus, allocations)
 
         global_info(s[f"fichier_global_{nom}"], r)
         detail_info(s[f"fichier_allocations_{nom}"], r)

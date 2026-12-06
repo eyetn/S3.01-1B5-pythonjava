@@ -1,105 +1,76 @@
-from config_extrude import *
 
-content_csv("python/ressources/energie.csv") 
+from fonction_communes import *
 
+"""
+@author Etienne Massonnet 1B5
+"""
 
-class Ordonnanceur:
-    def __init__(self, processus, ressources, energie):
-        self.processus = processus
-        self.ressources = ressources
-        self.energie = energie
-        self.allocations = []
+def ordonnancer(processus, ressources, energie, quantum=2):
+    dispo = energie_par_instant(energie)
+    derniere = derniere_soumission(processus)
+    etat = creer_etat(ressources)
+    file_att = []
+    allocations = []
+    ram = 0
+    t = 0
+    fini = False
 
-    def ordonnancer(self):
-        raise NotImplementedError
+    # Temps d'exécution restant pour chaque processus
+    reste = []
+    for duree in processus["duree_execution"]:
+        reste.append(int(duree))
 
+    while fini == False:
 
-class RoundRobin(Ordonnanceur):
-    def __init__(self, processus, ressources, energie, quantum=2):
-        super().__init__(processus, ressources, energie)
-        self.quantum = quantum      # durée maximale d'une tranche de temps
-        self.FileAtt = []           # file d'attente circulaire
-        self.etat = {}              # cpu -> (processus, debut, fin) ou None
-        for cpu in self.ressources["processeur"]:
-            self.etat[cpu] = None
-        self.ram = 0
-        self.reste = {}             # id_processus -> temps d'exécution restant
-        for p in self.processus:
-            self.reste[p["id_processus"]] = int(p["duree_execution"])
+        # Libérer les CPU dont la tranche est terminée
+        a_replacer = []
 
-    def ordonnancer(self):
-        # énergie disponible à chaque instant
-        dispo = {}
-        for ligne in self.energie:
-            instant = int(ligne["instant"])
-            dispo[instant] = int(ligne["energie_disponible"])
+        for cpu in etat:
+            if etat[cpu] is not None:
+                i, debut, fin = etat[cpu]
 
-        # date de soumission la plus grande
-        derniere = 0
-        for p in self.processus:
-            if int(p["date_soumission"]) > derniere:
-                derniere = int(p["date_soumission"])
+                if fin == t:
+                    ram = ram - int(processus["ram_necessaire"][i])
+                    reste[i] = reste[i] - (fin - debut)
+                    etat[cpu] = None
 
-        t = 0
-        fini = False
-        while not fini:
+                    # Le processus doit-il encore être exécuté ?
+                    if reste[i] > 0:
+                        a_replacer.append(i)
 
-            # 1) fin de tranche : on libère les CPU
-            preemptes = []
-            for cpu in self.etat:
-                if self.etat[cpu] is not None:
-                    p, debut, fin = self.etat[cpu]
-                    if fin == t:
-                        self.allocations.append((p["id_processus"], debut, fin, cpu))
-                        self.ram -= int(p["ram_necessaire"])
-                        self.etat[cpu] = None
-                        self.reste[p["id_processus"]] -= (fin - debut)
-                        # pas terminé -> il retourne en fin de file
-                        if self.reste[p["id_processus"]] > 0:
-                            preemptes.append(p)
+        # Ajouter les nouveaux processus
+        ajouter_arrivees(processus, file_att, t)
 
-            # 2) nouvelles arrivées (avant les processus préemptés)
-            for p in self.processus:
-                if int(p["date_soumission"]) == t:
-                    self.FileAtt.append(p)
+        # Replacer les processus non terminés en fin de file
+        file_att.extend(a_replacer)
 
-            # 3) les processus préemptés repassent en fin de file
-            for p in preemptes:
-                self.FileAtt.append(p)
+        maxi = cpu_alimentables(dispo, t, ressources)
 
-            # 4) nombre max de processeurs utilisables avec l'énergie dispo
-            if t in dispo:
-                maxi = dispo[t] // self.ressources["energieParProc"]
-            else:
-                maxi = 0
+        for cpu in etat:
+            if etat[cpu] is None and nb_occupes(etat) < maxi:
 
-            # 5) affectation des CPU libres
-            for cpu in self.etat:
-                occupes = 0
-                for c in self.etat:
-                    if self.etat[c] is not None:
-                        occupes += 1
-                if self.etat[cpu] is None and occupes < maxi:
-                    # premier processus de la file dont la RAM tient
-                    for p in self.FileAtt:
-                        if int(p["ram_necessaire"]) <= self.ressources["ramTotale"] - self.ram:
-                            self.FileAtt.remove(p)
-                            duree = min(self.quantum, self.reste[p["id_processus"]])
-                            self.etat[cpu] = (p, t, t + duree)
-                            self.ram += int(p["ram_necessaire"])
-                            break
+                # Le premier de la file dont la RAM passe
+                choisi = None
+                for i in file_att:
+                    if ram_ok(i, processus, ram, ressources):
+                        choisi = i
+                        break
 
-            # 6) test de fin
-            cpu_occupe = False
-            for cpu in self.etat:
-                if self.etat[cpu] is not None:
-                    cpu_occupe = True
+                if choisi is not None:
+                    # Démarrer le processus pour une tranche de temps
+                    duree = min(quantum, reste[choisi])
+                    file_att.remove(choisi)
+                    etat[cpu] = (choisi, t, t + duree)
+                    ram = ram + int(processus["ram_necessaire"][choisi])
 
-            if t > derniere and len(self.FileAtt) == 0 and not cpu_occupe:
-                fini = True
-            if t > 1000:  # sécurité contre boucle infinie
-                fini = True
+        enregistrer(etat, processus, allocations, t)
 
-            t += 1
+        if t > derniere and len(file_att) == 0 and nb_occupes(etat) == 0:
+            fini = True
 
-        return self.allocations
+        if t > 1000:    # sécurité contre la boucle infinie
+            fini = True
+
+        t = t + 1
+
+    return allocations
