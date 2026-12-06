@@ -127,25 +127,33 @@ Classes et fichiers : `ProcessusGanttController`, `VueGanttProcessus`, `processu
 - **Pourquoi FlexGanttFX** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres de longueur proportionnelle à la durée). FlexGanttFX fournit l'axe, le zoom et le défilement.
 - **Si les données augmentent** : il y a une ligne et une case à cocher de plus par processus, donc il faut défiler et filtrer. Un seul algorithme est affiché à la fois. Avec un processus très long (`Test5`), les périodes courtes deviennent difficiles à voir sans zoom.
 
-### Métriques générales 
+### Métriques générales
 
 #### Visualisations :
 
-Visualisation 1 : Tps d'attente, de réponse et makespan par algorithme
+Visualisation 1 : Temps d'attente, de réponse et makespan par algorithme
+
 ![visualisation 1](/images/vis1.png "Visualisation 1")
 
 Visualisation 2 : Énergie consommée / disponible par algorithme
+
 ![visualisation 2](/images/vis2.png "Visualisation 2")
 
-Visualisation 3 : Taux d'utilisation des processeurs par algorithme
-![visualisation 2](/images/vis3.png "Visualisation 3")
+Visualisation 3 : Taux d'utilisation de l'énergie disponible par algorithme
 
-- **Question traitée** : Quelles sont les mesures qui résultent du choix d'ordonnancement ? Comment chaque algorithme a t-il performé comparé aux autres ?
-- **Données affichées** : les fichiers `processus.csv`, `resultats_<algo>_global.csv` et `resultats_<algo>_allocations.csv` de l'algorithme choisi. Une ligne par processus, avec ses périodes d'attente (jaune), d'exécution (bleu), sa fin (vert) ou son échec s'il n'a jamais été exécuté (rouge). L'axe est en unités de temps simulées (t).
-- **Composant retenu** : le `GanttChart` de FlexGanttFX, une ligne par processus et une barre par période. Des cases à cocher permettent de choisir les processus affichés, et le bouton  Actualiser  relit les résultats.
-- **Composants écartés** : le `GridPane` du Gantt par processeur, illisible quand un processus attend longtemps, et un dessin à la main (`Canvas`, `Rectangle`), où il faudrait coder l'axe, le zoom et le défilement.
-- **Pourquoi FlexGanttFX** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres de longueur proportionnelle à la durée). FlexGanttFX fournit l'axe, le zoom et le défilement.
-- **Si les données augmentent** : il y a une ligne et une case à cocher de plus par processus, donc il faut défiler et filtrer. Un seul algorithme est affiché à la fois. Avec un processus très long (`Test5`), les périodes courtes deviennent difficiles à voir sans zoom.
+![visualisation 3](/images/vis3.png "Visualisation 3")
+
+- **Questions traitées** : quelles sont les conséquences du choix de la politique d'ordonnancement sur les performances du système ? Quel algorithme est le plus efficace en matière de temps d'attente, de temps de réponse et d'utilisation de l'énergie disponible ?
+
+- **Données affichées** : les données du fichier `metriques.csv` généré par Python, dont le chemin est renseigné dans la configuration. Le taux d'utilisation correspond au rapport entre l'énergie consommée et l'énergie disponible, exprimé en pourcentage.
+
+- **Composant retenu** : trois `BarChart` de JavaFX, utilisant chacun un `CategoryAxis` pour les algorithmes et un `NumberAxis` pour les valeurs numériques. Les graphiques sont disposés dans une `VBox` intégrée à un `ScrollPane`. Les couleurs sont personnalisées en CSS. Le bouton Actualiser permet de relire les résultats.
+
+- **Composants écartés** : le `PieChart`, qui représente principalement des proportions d'un ensemble, et le `LineChart`, davantage adapté à la représentation d'une évolution continue. Un simple `TableView` aurait permis de consulter les valeurs, mais aurait rendu la comparaison visuelle moins immédiate.
+
+- **Pourquoi le BarChart** : les graphiques en barres permettent de comparer directement les performances des différentes politiques d'ordonnancement. L'utilisation d'un composant natif de JavaFX évite également l'ajout d'une dépendance externe.
+
+- **Si les données augmentent** : le nombre de barres augmente avec le nombre d'algorithmes à comparer, ce qui peut réduire la lisibilité des graphiques et des valeurs numériques. En revanche, une augmentation du nombre de processus ou de la durée de simulation n'augmente pas directement le nombre de barres, puisque les métriques sont calculées globalement pour chaque algorithme.
 
 
 ## 5. Fonctionnalités réalisées et répartition
