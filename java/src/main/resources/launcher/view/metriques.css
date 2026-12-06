@@ -1,0 +1,31 @@
+/**
+Dans ce css, on utilise les classes .default-color0,1,2 pour modifier les couleurs par défaut des barres de l'histogramme.
+Ces noms barbares permettent de modifier les propriétés graphiques d'objets qui n'existent pas encore dans le fichier fxml au début de l'exécution.
+*/
+
+/* Performances temporelles */
+#grapheTemps .default-color0.chart-bar {
+  -fx-bar-fill: #0026a3;
+}
+
+#grapheTemps .default-color1.chart-bar {
+  -fx-bar-fill: #328afd;
+}
+
+#grapheTemps .default-color2.chart-bar {
+  -fx-bar-fill: #ffb01d;
+}
+
+/* Bilan énergétique */
+#grapheEnergie .default-color0.chart-bar {
+  -fx-bar-fill: #e74c3c;
+}
+
+#grapheEnergie .default-color1.chart-bar {
+  -fx-bar-fill: #35b41c;
+}
+
+/* Taux d'utilisation */
+#grapheTaux .default-color0.chart-bar {
+  -fx-bar-fill: #9b59b6;
+}
