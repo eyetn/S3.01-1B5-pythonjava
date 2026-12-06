@@ -23,6 +23,14 @@ Côté Java, l'application propose quatre écrans :
 
 Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, car tous les chemins sont relatifs à cette racine. Commande du `.jar` : `[à compléter]`.
   
+### Vocabulaire
+
+- **Processus** : un programme à exécuter.
+- **Processeur (CPU)** : ce qui l'exécute.
+- **RAM** : la mémoire que se partagent les processus en cours.
+- **Quantum** : le temps maximum accordé à un processus avant de passer au suivant (Round-Robin).
+- **Priorité** : les processus dont la valeur est la plus haute passent en premier.
+- **Deadline** : la date limite de fin d'un processus (EDF).
 
 ## 2. Architecture, modèles et données
 
@@ -110,3 +118,21 @@ Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_ga
 | Gantt par processus | `ProcessusGanttController`, `VueGanttProcessus` | Anthony |
 | Gantt par processeur | `GanttProcesseursController`, `Allocation`, `processeur_gantt.fxml` | Taïna |
 | Config, lancement de Python, métriques, reste de l'interface | `MainController`, `ModifConfig`, `metriques-generales.fxml` | Etienne et Tom |
+
+## 6. Tests manuels, limites et suite
+
+### Scénarios
+
+1. **Lancement normal** : `Test1`, tous les algorithmes. Les CSV de sortie sont créés et les vues s'affichent.
+2. **Fichier absent** : Python s'arrête sur `FileNotFoundError`. Réaction de l'interface : `[à tester]`.
+3. **Seconde exécution** : les fichiers sont écrasés, avec des résultats identiques. `[à tester]`
+4. **Jeu plus grand** : `Test5` (un processus de durée 250). `[à tester]`
+5. **Échec de Python** : une valeur non numérique dans `processus.csv` provoque une `ValueError`. `[à tester]`
+
+### Limites constatées
+
+- `config.txt` est versionné avec des chemins absolus propres à chaque machine : chaque `git pull` peut casser l'affichage.
+- Java passe `param1` à `main.py`, qui l'ignore.
+- Après la fin du fichier d'énergie, Priorité semble répéter le profil alors que les autres politiques considèrent l'énergie nulle. Avec `Test5`, les résultats ne sont pas comparables.
+- Les erreurs Python s'affichent comme des plantages.
+- Le sujet impose `Code/`, `Inputs/` et `Outputs/`, alors que le dépôt utilise `src/`, `inputs/` et `outputs/`.
