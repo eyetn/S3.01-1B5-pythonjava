@@ -6,6 +6,7 @@
 3. [Dépendances](#3-dépendances)
 4. [Interfaces et composants graphiques](#4-interfaces-et-composants-graphiques)
 5. [Fonctionnalités réalisées et répartition](#5-fonctionnalités-réalisées-et-répartition)
+6. [Tests manuels, limites et suite](#6-tests-manuels-limites-et-suite)
 
 ---
 
@@ -21,7 +22,8 @@ Côté Java, l'application propose quatre écrans :
 
 ### Lancement
 
-Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, car tous les chemins sont relatifs à cette racine. Commande du `.jar` : `[à compléter]`.
+Il faut un JDK 21, Maven et Python 3.10 ou plus. On ouvre `java/pom.xml` comme projet Maven, puis on lance la classe `launcher.Main` avec la racine du dépôt comme dossier de travail, 
+car tous les chemins sont relatifs à cette racine.
   
 ### Vocabulaire
 
@@ -82,8 +84,11 @@ Ce découpage modèle / contrôleur / vue suit le principe MVC.
 
 Au lancement du calcul, Java démarre Python dans un thread séparé (`python python/src/main.py`) pour ne pas figer l'interface. Quand Python a fini d'écrire les CSV, les vues Java les relisent.
 
----
+### système d'exploitation
 
+windows, linux
+
+---
 ## 3. Dépendances
 
 - **JavaFX (Base, Graphics, Controls)** : composants graphiques.
@@ -94,7 +99,7 @@ Au lancement du calcul, Java démarre Python dans un thread séparé (`python py
 
 ## 4. Interfaces et composants graphiques
 
-### Tableau par processeur
+### Gantt par processeur
 
 Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_gantt.fxml`.
 
@@ -103,7 +108,19 @@ Classes et fichiers : `GanttProcesseursController`, `Allocation`, `processeur_ga
 - **Composant retenu** : un `GridPane`, avec une ligne par CPU, une colonne par instant, et l'id du processus dans la case.
 - **Composants écartés** : le `Canvas`, car l'équipe construit ses vues dans Scene Builder, et FlexGanttFX, trop lourd pour un affichage aussi simple.
 - **Pourquoi à la main** : JavaFX n'a pas de composant Gantt standard (axe du temps avec barres).
-- **Si les données augmentent** : une case est créée par CPU et par instant, donc le tableau devient large, sans zoom.
+- **Si les données augmentent** : une case est créée par CPU et par instant, donc le tableau devient large.
+
+### Gantt par processus
+
+### Métriques générales 
+
+* donner l'image de la visualisation.
+* quelle question utilisateur la vue permet-elle de traiter ?
+* quelles données affiche-t-elle ?
+* quel composant JavaFX standard a été envisagé ?
+* pourquoi le composant retenu est-il adapté ?
+* si la vue est construite à la main, par exemple un Gantt avec `HBox`, `VBox` et `Rectangle`, quelle propriété nécessaire ne couvre pas un composant standard ?
+* que se passe-t-il si le nombre de processus, d'algorithmes ou de séries augmente ?
 
 
 ## 5. Fonctionnalités réalisées et répartition
