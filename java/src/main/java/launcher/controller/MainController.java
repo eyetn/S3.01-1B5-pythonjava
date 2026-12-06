@@ -158,17 +158,13 @@ public class MainController {
         confirm.setHeaderText("Voulez-vous réellement quitter ?");
         confirm.initOwner(this.fenetrePrincipale);
 
-        ButtonType btnPT = new ButtonType("Plus tard");
-
-        confirm.getButtonTypes().setAll(btnPT, ButtonType.NO, ButtonType.YES);
+        confirm.getButtonTypes().setAll(ButtonType.NO, ButtonType.YES);
         Optional<ButtonType> reponse = confirm.showAndWait();
 
         if (reponse.orElse(null) == ButtonType.YES) {
             this.fenetrePrincipale.close();
         } else if (reponse.orElse(null) == ButtonType.NO) {
             System.out.println("no no no");
-        } else if (reponse.orElse(null) == btnPT) {
-            System.out.println("later...");
         }
     }
 
@@ -193,8 +189,8 @@ public class MainController {
         ModifConfig.modifConfig(valeur);
         executerCommandePython();
         Alert alerte = new Alert(AlertType.INFORMATION);
-        alerte.setTitle("Exécution terminer");
-        alerte.setHeaderText("Fin de l'exécution des algorithms d'ordonnancement");
+        alerte.setTitle("Exécution terminée");
+        alerte.setHeaderText("Fin de l'exécution des algorithmes d'ordonnancement");
         alerte.initOwner(this.fenetrePrincipale);
         alerte.showAndWait();
 
